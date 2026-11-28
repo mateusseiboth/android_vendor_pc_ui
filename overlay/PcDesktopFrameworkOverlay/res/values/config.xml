@@ -20,11 +20,12 @@
     <integer name="config_defaultNightMode">1</integer>
     <bool name="config_defaultBatteryPercentageSetting">true</bool>
 
-    <!-- A laptop: the lid sleeps the device, power short press locks or sleeps, long press opens
-         the power menu. -->
+    <!-- A laptop: the lid sleeps the device (not while a monitor is connected), power short press
+         sleeps, long press opens the power menu. Settings > System > Power changes the lid and
+         short press behaviors (Settings.Global.LID_BEHAVIOR, POWER_BUTTON_SHORT_PRESS). -->
     <bool name="config_lidControlsSleep">true</bool>
     <bool name="config_unplugTurnsOnScreen">false</bool>
-    <integer name="config_shortPressOnPowerBehavior">6</integer>
+    <integer name="config_shortPressOnPowerBehavior">1</integer>
     <integer name="config_longPressOnPowerBehavior">1</integer>
     <string-array name="config_globalActionsList" translatable="false">
         <item>lock</item>

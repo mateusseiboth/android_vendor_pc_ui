@@ -48,6 +48,14 @@ $(call inherit-product, vendor/pc/ui/pc_login.mk)   # first line of the device's
 with `packages/apps/PcLogin` in the tree. User 0 becomes the login screen; the first boot creates the
 first user and runs the setup wizard in it. `DESIGN.md`, "Login screen", has the details.
 
+## Power keys
+
+The framework overlay makes the lid sleep the PC (`config_lidControlsSleep`) and a short press of
+the power button sleep it (`config_shortPressOnPowerBehavior` 1). Settings > System > Power (branch
+`pc` of `packages/apps/Settings`) changes both, sets the performance mode and the battery charge
+limit; the `pc` branch of `frameworks/base` adds the power menu and shut down short press behaviors,
+keeps a docked laptop awake with its lid closed and moves existing installs to the sleeping lid.
+
 ## Flag values
 
 `pc_ui.mk` adds `flags/release_config_map.textproto` to `PRODUCT_RELEASE_CONFIG_MAPS`. Its
