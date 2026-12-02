@@ -3,4 +3,7 @@
     <!-- Every display of a PC is a monitor: the default one also gets resolution, refresh rate and
          display size. -->
     <bool name="config_defaultDisplayIsConnected">true</bool>
+    <!-- There is no swipe lock screen (PcLoginFrameworkOverlay: config_disableLockscreenByDefault), so
+         "Swipe" in Settings > Security > Screen lock only came back as "None" (#75). -->
+    <bool name="config_hide_swipe_security_option">true</bool>
 </resources>
