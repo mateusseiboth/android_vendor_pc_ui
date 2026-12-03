@@ -59,4 +59,9 @@
     <!-- Battery percentage in the status bar (Settings > Battery, shown when a battery is present).
          LineageOS turns Android's option off in favor of its own, which the desktop status bar does not read. -->
     <bool name="config_battery_percentage_setting_available">true</bool>
+
+    <!-- Passkeys on another device (QR code and Bluetooth): Credential Manager only keeps the remote
+         entry of this service, and drops it while the value is empty. Google Play services declares
+         it, and microG declares one of the same name (issue #91 of android_device_pc_x86_64). -->
+    <string name="config_defaultCredentialManagerHybridService" translatable="false">com.google.android.gms/.auth.api.credentials.credman.service.RemoteService</string>
 </resources>
