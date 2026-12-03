@@ -8,4 +8,8 @@
     <!-- The pointer resting at the top or bottom edge of a fullscreen app reveals the header and
          status bar or the taskbar after this many milliseconds (AOSP: 500). -->
     <integer name="config_mouseEdgeRevealDelayMs">200</integer>
+
+    <!-- A fullscreen window hides the status bar and the taskbar, as F11 does; a maximized window
+         stays between them. -->
+    <bool name="config_hideBarsForFullscreenTasks">true</bool>
 </resources>
