@@ -64,4 +64,31 @@
          entry of this service, and drops it while the value is empty. Google Play services declares
          it, and microG declares one of the same name (issue #91 of android_device_pc_x86_64). -->
     <string name="config_defaultCredentialManagerHybridService" translatable="false">com.google.android.gms/.auth.api.credentials.credman.service.RemoteService</string>
+
+    <!-- Adaptive brightness from the light sensor of the IIO sensor HAL (device sensors/), on a
+         laptop or tablet that has one; Settings offers it only then (issue #93 of
+         android_device_pc_x86_64). Ambient lux limits, and the brightness (0 to 255) for each of
+         the ranges they make: always one value more than limits. -->
+    <bool name="config_automatic_brightness_available">true</bool>
+    <integer-array name="config_autoBrightnessLevels">
+        <item>10</item>
+        <item>50</item>
+        <item>100</item>
+        <item>200</item>
+        <item>500</item>
+        <item>1000</item>
+        <item>2000</item>
+        <item>5000</item>
+    </integer-array>
+    <integer-array name="config_autoBrightnessLcdBacklightValues">
+        <item>20</item>
+        <item>38</item>
+        <item>56</item>
+        <item>80</item>
+        <item>110</item>
+        <item>150</item>
+        <item>200</item>
+        <item>230</item>
+        <item>255</item>
+    </integer-array>
 </resources>
