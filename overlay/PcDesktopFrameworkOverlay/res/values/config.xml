@@ -91,4 +91,8 @@
         <item>230</item>
         <item>255</item>
     </integer-array>
+    <!-- The screen reader the keyboard shortcut (Super+Alt+T) and the accessibility shortcut turn on: Google's
+         TalkBack, which the Google apps edition carries. Without it they did nothing (#156); where TalkBack is not
+         installed (microG edition) they still do nothing. -->
+    <string name="config_defaultAccessibilityService" translatable="false">com.google.android.marvin.talkback/com.google.android.marvin.talkback.TalkBackService</string>
 </resources>
