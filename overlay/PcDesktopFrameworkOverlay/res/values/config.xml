@@ -95,4 +95,11 @@
          TalkBack, which the Google apps edition carries. Without it they did nothing (#156); where TalkBack is not
          installed (microG edition) they still do nothing. -->
     <string name="config_defaultAccessibilityService" translatable="false">com.google.android.marvin.talkback/com.google.android.marvin.talkback.TalkBackService</string>
+
+    <!-- Deep Doze without a motion sensor. DeviceIdleController asks for a significant-motion (or any-motion)
+         sensor to know the device is still, and without one it never schedules the deep idle alarms: a PC has
+         none (the sensor HAL has no significant-motion sensor), so it stayed in Light Doze and woke from sleep
+         every 7 to 10 minutes (#177). Off: the screen off and unplugged timers alone start Deep Doze, as on a
+         device with a still accelerometer. -->
+    <bool name="config_autoPowerModeUseMotionSensor">false</bool>
 </resources>
