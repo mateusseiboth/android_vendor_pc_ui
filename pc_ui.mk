@@ -8,6 +8,7 @@ PC_UI_DIR := vendor/pc/ui
 PRODUCT_PACKAGES += \
     PcDesktopDocumentsUIOverlay \
     PcDesktopFrameworkOverlay \
+    PcDesktopLineagePartsOverlay \
     PcDesktopLauncherOverlay \
     PcDesktopSettingsOverlay \
     PcDesktopSettingsProviderOverlay \

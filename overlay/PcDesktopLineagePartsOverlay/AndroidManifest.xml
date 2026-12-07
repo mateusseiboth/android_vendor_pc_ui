@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > System > Status bar (LineageParts) without the options our desktop bars ignore.
+     LineageParts is not our fork, so the pages are copied here with those preferences hidden
+     (app:isPreferenceVisible="false"), not removed: the page's code still looks them up by key. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.lineageos.pc.overlay.desktop.lineageparts">
+
+    <overlay
+        android:isStatic="true"
+        android:priority="400"
+        android:targetPackage="org.lineageos.lineageparts" />
+</manifest>

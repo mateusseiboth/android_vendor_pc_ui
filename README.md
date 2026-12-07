@@ -22,6 +22,7 @@ element to what implements it and what is still missing.
 | `overlay/PcDesktopLauncherOverlay` | `com.android.launcher3`: desktop form factor, blur, popups |
 | `overlay/*/res/values/config_desktop_behaviors.xml` | Switch on the desktop behaviors of the `flags2` branches (one config each, listed in `DESIGN.md`) |
 | `overlay/PcDesktopSettingsProviderOverlay` | `com.android.providers.settings`: desktop defaults |
+| `overlay/PcDesktopLineagePartsOverlay` | `org.lineageos.lineageparts`: hides the Settings > System > Status bar options the desktop bars ignore (quick pulldown, clock position, clock auto hide, brightness slider show and position, network traffic position). Copies of two LineageParts pages; re-copy them when LineageParts changes those pages |
 | `flags/` | aconfig values Googlebook ships enabled, contributed to the `cp2a` release config |
 | `permissions/` | Default runtime permissions (SystemUI reads the calendar for the status bar calendar) |
 | `tests/` | Host tests (Python) |
