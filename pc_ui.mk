@@ -12,6 +12,10 @@ PRODUCT_PACKAGES += \
     PcDesktopSettingsProviderOverlay \
     PcDesktopSystemUIOverlay
 
+# Built-in wallpapers from Unsplash, with the photographer shown in the picker (wallpapers/).
+PRODUCT_PACKAGES += \
+    PcWallpapers
+
 # Runtime permissions granted by default (the status bar calendar reads the calendar).
 PRODUCT_COPY_FILES += \
     $(PC_UI_DIR)/permissions/default-permissions-pc-ui.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default-permissions-pc-ui.xml

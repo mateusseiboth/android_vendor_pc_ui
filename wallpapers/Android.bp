@@ -1,0 +1,16 @@
+// Built-in wallpapers for the picker (Styles & wallpapers). Resource only: the picker finds the
+// package by its PARTNER_CUSTOMIZATION receiver and reads res/xml/wallpapers.xml.
+android_app {
+    name: "PcWallpapers",
+    manifest: "AndroidManifest.xml",
+    resource_dirs: ["res"],
+    sdk_version: "current",
+    product_specific: true,
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
+    },
+    optimize: {
+        enabled: false,
+    },
+}
