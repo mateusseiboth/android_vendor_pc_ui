@@ -1,6 +1,6 @@
 """The image editor (share sheet "Edit") and DocumentsUI's quick viewer depend on the edition: PcViewer on
 microG, Google's Viewer on the Google apps edition. The device tree's editions/ overlays set them, switched by
-/system/overlay/config/config.xml; an overlay here would win over both (product is above system)."""
+/system_ext/overlay/config/config.xml; an overlay here would win over both (product is above system)."""
 
 import unittest
 
