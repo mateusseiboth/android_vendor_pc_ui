@@ -2,9 +2,11 @@
 <resources>
     <!-- Activities that may start while the headless system user (the login screen) is in the
          foreground: the login screen, the system's fallback home, the second display's home and
-         the permission prompt, and the screen reader's tutorial and settings: TalkBack starts its
+         the permission prompt, the screen reader's tutorial and settings (TalkBack starts its
          tutorial the first time it is turned on, and without it here the service crashes on the
-         login screen (#194). -->
+         login screen, #194), and the setup wizard's accessibility page of Settings, which the login
+         screen's Accessibility settings opens (only the accessibility features, not the rest of
+         Settings). -->
     <string-array name="hsu_allowlist_activities" translatable="false">
         <item>org.lineageos.pclogin/.LoginActivity</item>
         <item>com.android.settings/.FallbackHome</item>
@@ -12,6 +14,8 @@
         <item>com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity</item>
         <item>com.google.android.marvin.talkback/com.google.android.accessibility.talkback.trainingcommon.TrainingActivity</item>
         <item>com.google.android.marvin.talkback/com.android.talkback.TalkBackPreferencesActivity</item>
+        <item>com.android.settings/.accessibility.AccessibilitySettingsForSetupWizardActivity</item>
+        <item>com.android.settings/.accessibility.setupwizard.AccessibilitySetupWizardActivity</item>
     </string-array>
 
     <!-- Power menu: the desktop list plus "Switch user" (SystemUI, frameworks/base branch login),

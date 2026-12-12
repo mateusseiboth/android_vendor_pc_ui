@@ -25,6 +25,10 @@
     <!-- A signed out user's alarms wait until the user signs in again. -->
     <bool name="config_allowAlarmsOnStoppedUsers">false</bool>
 
+    <!-- The login screen checks the PIN or password itself: after a match in the lock settings
+         service, the switch to that user that follows skips the user's bouncer once. -->
+    <string name="config_loginScreenPackage" translatable="false">org.lineageos.pclogin</string>
+
     <!-- While the login screen is up, only these activities can start. -->
     <integer name="config_hsuActivitiesAllowlistMode">1</integer>
 </resources>
