@@ -4,9 +4,9 @@
          foreground: the login screen, the system's fallback home, the second display's home and
          the permission prompt, the screen reader's tutorial, settings and notification permission
          request (TalkBack and BackTalk start them the first time they are turned on, and without
-         them here the service crashes on the login screen, #194), and the setup wizard's accessibility page of Settings, which the login
-         screen's Accessibility settings opens (only the accessibility features, not the rest of
-         Settings). -->
+         them here the service crashes on the login screen, #194), and the setup wizard's
+         accessibility page of Settings, which the login screen's Accessibility settings opens
+         (only the accessibility features, not the rest of Settings). -->
     <string-array name="hsu_allowlist_activities" translatable="false">
         <item>org.lineageos.pclogin/.LoginActivity</item>
         <item>com.android.settings/.FallbackHome</item>
