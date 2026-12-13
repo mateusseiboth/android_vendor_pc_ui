@@ -20,6 +20,10 @@
     <integer name="config_defaultNightMode">1</integer>
     <bool name="config_defaultBatteryPercentageSetting">true</bool>
 
+    <!-- A PC has no /sys/class/switch/h2w: the kernel reports a jack's plug as an input device
+         (SW_HEADPHONE_INSERT, SW_MICROPHONE_INSERT), which WiredAccessoryManager reads with this on. -->
+    <bool name="config_useDevInputEventForAudioJack">true</bool>
+
     <!-- A laptop: the lid sleeps the device (not while a monitor is connected), power short press
          sleeps, long press opens the power menu. Settings > System > Power changes the lid and
          short press behaviors (Settings.Global.LID_BEHAVIOR, POWER_BUTTON_SHORT_PRESS). -->
