@@ -19,4 +19,8 @@
     <!-- App handle of fullscreen apps and the home screen peek. -->
     <dimen name="desktop_mode_fullscreen_decor_caption_height">48dp</dimen>
     <dimen name="desktop_home_screen_peeking_visible_peek_amount">48dp</dimen>
+
+    <!-- Status icons: the PC icons are drawn on a 24 dp grid with their padding, so 20sp shows
+         their content at about 15 to 16 dp, centred in the 24dp chip of the 36dp bar. -->
+    <dimen name="status_bar_composable_icon_height_sp">20sp</dimen>
 </resources>
