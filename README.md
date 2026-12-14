@@ -56,6 +56,9 @@ the power button sleep it (`config_shortPressOnPowerBehavior` 1). Settings > Sys
 `pc` of `packages/apps/Settings`) changes both, sets the performance mode and the battery charge
 limit; the `pc` branch of `frameworks/base` adds the power menu and shut down short press behaviors,
 keeps a docked laptop awake with its lid closed and moves existing installs to the sleeping lid.
+`config_pcDeepIdleOnUserSleep` (declared by the `pc` branch of `frameworks/base`) puts the PC in
+deep doze as soon as the lid, the power button or a sleep key sleeps it, also on the charger, so
+background wake alarms no longer resume it from S3; a screen timeout keeps the normal doze.
 
 ## Flag values
 

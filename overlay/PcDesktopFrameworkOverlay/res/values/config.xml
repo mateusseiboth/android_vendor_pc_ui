@@ -31,6 +31,12 @@
     <bool name="config_unplugTurnsOnScreen">false</bool>
     <integer name="config_shortPressOnPowerBehavior">1</integer>
     <integer name="config_longPressOnPowerBehavior">1</integer>
+    <!-- Deep doze as soon as the lid, the power button or a sleep key sleeps the PC, also on the
+         charger: every wake alarm resumes the whole PC from S3 with the screen off (fans, lights),
+         so only alarm clocks, the limited allow-while-idle alarms and the doze maintenance
+         windows wake it then. A screen timeout keeps the normal doze (issue #323 of
+         android_device_pc_x86_64). -->
+    <bool name="config_pcDeepIdleOnUserSleep">true</bool>
     <string-array name="config_globalActionsList" translatable="false">
         <item>lock</item>
         <item>power</item>
