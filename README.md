@@ -78,6 +78,12 @@ out/release-config -map build/release/release_config_map.textproto \
 grep -o 'aconfig_value_set-pc-ui-cp2a' /tmp/rc/*.varmk
 ```
 
+One value turns a flag off: `com.android.wm.shell.disable_bubble_anything_desktop_windowing`
+(#357). cp2a enables it, and it hides Bubble Anything on every display that supports desktop
+windowing, so on a PC the long-press menu of an app icon (home, All Apps, taskbar) had no
+**Bubble** item and apps could not be dragged into the bubble bar. With it off, the app opens as
+a bubble under WM Shell's bubble root task, never as a freeform window.
+
 `flags/aconfig/cp2a/com.android.systemui/scene_container_flag_values.textproto` is kept apart:
 it switches SystemUI to the scene container, which the desktop status bar and the shade popups
 need, and is the first file to drop if LineageOS's SystemUI changes do not work with it.

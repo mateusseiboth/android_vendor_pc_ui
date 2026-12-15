@@ -42,3 +42,14 @@ flag_value {
   state: ENABLED
   permission: READ_ONLY
 }
+
+# Not from Googlebook (#357): cp2a turns Bubble Anything off on every display that supports
+# desktop windowing (BubbleFeatureConfigImpl.areAppBubblesSupported), which is every PC display,
+# so the launcher, taskbar and All Apps never offered "Bubble" on an app icon. Bubbled apps sit
+# under the bubble root task, which keeps them out of freeform.
+flag_value {
+  package: "com.android.wm.shell"
+  name: "disable_bubble_anything_desktop_windowing"
+  state: DISABLED
+  permission: READ_ONLY
+}

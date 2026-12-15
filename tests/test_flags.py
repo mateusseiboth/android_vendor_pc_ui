@@ -23,6 +23,12 @@ GOOGLEBOOK_DESKTOP_FLAGS = [
     "com.android.systemui.shared.workspace_items_label_hidden",
 ]
 
+# Flags cp2a enables that this tree turns off.
+DISABLED_FLAGS = {
+    # Bubble Anything (launcher "Bubble" shortcut) on desktop windowing displays, #357.
+    "com.android.wm.shell.disable_bubble_anything_desktop_windowing",
+}
+
 
 class FlagValuesTest(unittest.TestCase):
 
@@ -36,8 +42,10 @@ class FlagValuesTest(unittest.TestCase):
 
     def test_values_are_read_only_enabled(self):
         for _, package, name, state, permission in tree.read_flag_values():
-            with self.subTest(flag=f"{package}.{name}"):
-                self.assertEqual((state, permission), ("ENABLED", "READ_ONLY"))
+            flag = f"{package}.{name}"
+            expected = "DISABLED" if flag in DISABLED_FLAGS else "ENABLED"
+            with self.subTest(flag=flag):
+                self.assertEqual((state, permission), (expected, "READ_ONLY"))
 
     def test_no_flag_is_set_twice(self):
         names = [f"{package}.{name}" for _, package, name, _, _ in tree.read_flag_values()]
