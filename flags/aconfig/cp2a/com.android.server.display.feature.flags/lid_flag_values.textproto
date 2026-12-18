@@ -1,0 +1,9 @@
+# A laptop with its lid closed and a monitor connected: the monitor becomes the default display and
+# the built-in panel turns off (LogicalDisplayMapper, device states of device/pc/pc_x86_64's
+# rootdir/device_state_configuration.xml). cp2a has no value for it, trunk_staging enables it.
+flag_value {
+  package: "com.android.server.display.feature.flags"
+  name: "change_default_display_lid_closed"
+  state: ENABLED
+  permission: READ_ONLY
+}
