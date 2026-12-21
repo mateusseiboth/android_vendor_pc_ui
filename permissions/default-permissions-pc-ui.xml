@@ -5,4 +5,12 @@
     <exception package="com.android.systemui">
         <permission name="android.permission.READ_CALENDAR" fixed="false" />
     </exception>
+    <!-- Google's TalkBack (Google apps add-on) asks for notifications when it connects, and on the
+         login screen (the headless system user) its request screen cannot open: the service crashed
+         in a loop there, and the end of its tutorial too. A blind person must not meet that dialog
+         before signing in. -->
+    <exception package="com.google.android.marvin.talkback"
+        sha256-cert-digest="7B:5A:D5:51:80:A4:8A:1F:30:F3:53:77:C0:F9:E5:F9:11:BF:94:2F:B4:CF:83:EB:A2:55:A0:EB:F5:80:BE:EF">
+        <permission name="android.permission.POST_NOTIFICATIONS" fixed="false" />
+    </exception>
 </exceptions>

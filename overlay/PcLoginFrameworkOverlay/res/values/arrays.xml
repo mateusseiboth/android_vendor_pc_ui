@@ -12,7 +12,9 @@
         <item>com.android.settings/.FallbackHome</item>
         <item>com.android.launcher3/com.android.launcher3.secondarydisplay.SecondaryDisplayLauncher</item>
         <item>com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity</item>
+        <item>com.google.android.marvin.talkback/com.google.android.accessibility.talkback.permission.PermissionRequestActivity</item>
         <item>com.google.android.marvin.talkback/com.google.android.accessibility.talkback.trainingcommon.TrainingActivity</item>
+        <item>com.google.android.marvin.talkback/com.google.android.accessibility.talkback.trainingcommon.SecondaryTrainingActivity</item>
         <item>com.google.android.marvin.talkback/com.android.talkback.TalkBackPreferencesActivity</item>
         <item>fyi.quin.backtalk/com.google.android.accessibility.talkback.permission.PermissionRequestActivity</item>
         <item>fyi.quin.backtalk/com.google.android.accessibility.talkback.trainingcommon.TrainingActivity</item>
