@@ -7,10 +7,11 @@
     <bool name="config_enterDesktopByDefaultOnFreeformDisplay">true</bool>
     <bool name="config_showHomeBehindDesktop">true</bool>
 
-    <!-- Gestural navigation: on a large screen the launcher draws the taskbar instead of a
-         navigation bar. -->
+    <!-- On a large screen the launcher draws the taskbar instead of a navigation bar. Three
+         button navigation is the default (back, home and recents at the end of the taskbar);
+         gestures stay an option in Settings > System > Navigation mode. -->
     <bool name="config_showNavigationBar">true</bool>
-    <integer name="config_navBarInteractionMode">2</integer>
+    <integer name="config_navBarInteractionMode">0</integer>
     <bool name="config_showGesturalNavigationHints">true</bool>
 
     <!-- Look: no all-caps buttons, round icons, circular adaptive icon mask, light by default. -->
