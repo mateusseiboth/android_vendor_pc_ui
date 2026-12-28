@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name" translatable="false">PcWallpapers</string>
     <string name="wallpapers_category_title" translatable="false">Unsplash</string>
+    <string name="lineageos_category_title" translatable="false">LineageOS</string>
     <string name="wp_01_luca_7b9poetdnj0_title">Los Angeles Sunrise</string>
     <string name="wp_01_luca_7b9poetdnj0_by">Photo by Luca Micheli on Unsplash</string>
     <string name="wp_01_luca_7b9poetdnj0_url">https://unsplash.com/photos/7b9POetdnJ0</string>

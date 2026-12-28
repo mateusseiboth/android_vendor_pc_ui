@@ -1,6 +1,10 @@
 Wallpapers in this module are photos from Unsplash, used under the Unsplash License (https://unsplash.com/license).
 Selection by davewuk (issue #264).
 
+LineageOS category: the wallpapers of LineageOS's Backgrounds (packages/apps/Backgrounds,
+https://github.com/LineageOS/android_packages_apps_Backgrounds), Copyright The LineageOS Project, Apache-2.0.
+They are not copied here: the build takes them from the Backgrounds module (see Android.bp).
+
 Default wallpaper (../default-wallpaper/default_wallpaper.jpg, scaled to 3840x2560): capybara photo by haki ost,
 https://unsplash.com/photos/TSCir0682iI, Unsplash License. Original file name: haki-ost-TSCir0682iI-unsplash.jpg.
 

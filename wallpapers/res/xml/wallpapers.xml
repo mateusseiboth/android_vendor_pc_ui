@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Read by the wallpaper picker through PcWallpapers' partner customization receiver. -->
+<!-- Read by the wallpaper picker through PcWallpapers' partner customization receiver. Every
+     category needs an id: WallpaperPicker2's WallpaperCategory.Builder reads it as a non-null
+     String, and a category without one throws and hides all system categories. -->
 <wallpapers>
-    <category title="@string/wallpapers_category_title">
+    <category id="pc_unsplash" title="@string/wallpapers_category_title">
         <static-wallpaper id="wp_01_luca_7b9poetdnj0" src="@drawable/wp_01_luca_7b9poetdnj0" thumbnail="@drawable/wp_01_luca_7b9poetdnj0_thumb" title="@string/wp_01_luca_7b9poetdnj0_title" subtitle1="@string/wp_01_luca_7b9poetdnj0_by" actionUrl="@string/wp_01_luca_7b9poetdnj0_url" />
         <static-wallpaper id="wp_02_luca_b3bapx4jqny" src="@drawable/wp_02_luca_b3bapx4jqny" thumbnail="@drawable/wp_02_luca_b3bapx4jqny_thumb" title="@string/wp_02_luca_b3bapx4jqny_title" subtitle1="@string/wp_02_luca_b3bapx4jqny_by" actionUrl="@string/wp_02_luca_b3bapx4jqny_url" />
         <static-wallpaper id="wp_03_luca_b8drrjlhwc0" src="@drawable/wp_03_luca_b8drrjlhwc0" thumbnail="@drawable/wp_03_luca_b8drrjlhwc0_thumb" title="@string/wp_03_luca_b8drrjlhwc0_title" subtitle1="@string/wp_03_luca_b8drrjlhwc0_by" actionUrl="@string/wp_03_luca_b8drrjlhwc0_url" />
@@ -26,5 +28,20 @@
         <static-wallpaper id="wp_22_plufow_lrcpex_5zuq" src="@drawable/wp_22_plufow_lrcpex_5zuq" thumbnail="@drawable/wp_22_plufow_lrcpex_5zuq_thumb" title="@string/wp_22_plufow_lrcpex_5zuq_title" subtitle1="@string/wp_22_plufow_lrcpex_5zuq_by" actionUrl="@string/wp_22_plufow_lrcpex_5zuq_url" />
         <static-wallpaper id="wp_23_plufow_w1_vibi2efa" src="@drawable/wp_23_plufow_w1_vibi2efa" thumbnail="@drawable/wp_23_plufow_w1_vibi2efa_thumb" title="@string/wp_23_plufow_w1_vibi2efa_title" subtitle1="@string/wp_23_plufow_w1_vibi2efa_by" actionUrl="@string/wp_23_plufow_w1_vibi2efa_url" />
         <static-wallpaper id="wp_24_plufow_wqoci56_3lo" src="@drawable/wp_24_plufow_wqoci56_3lo" thumbnail="@drawable/wp_24_plufow_wqoci56_3lo_thumb" title="@string/wp_24_plufow_wqoci56_3lo_title" subtitle1="@string/wp_24_plufow_wqoci56_3lo_by" actionUrl="@string/wp_24_plufow_wqoci56_3lo_url" />
+    </category>
+    <!-- LineageOS's wallpapers, the same list as Backgrounds' partner_wallpapers. The images come
+         from the Backgrounds build output (see Android.bp). -->
+    <category id="pc_lineageos" title="@string/lineageos_category_title">
+        <static-wallpaper id="lineageos_ascension_blaze" src="@drawable/ascension_blaze" thumbnail="@drawable/ascension_blaze_small" />
+        <static-wallpaper id="lineageos_ascension_ice" src="@drawable/ascension_ice" thumbnail="@drawable/ascension_ice_small" />
+        <static-wallpaper id="lineageos_ascension_mist" src="@drawable/ascension_mist" thumbnail="@drawable/ascension_mist_small" />
+        <static-wallpaper id="lineageos_ascension_shade" src="@drawable/ascension_shade" thumbnail="@drawable/ascension_shade_small" />
+        <static-wallpaper id="lineageos_ascension_sunset" src="@drawable/ascension_sunset" thumbnail="@drawable/ascension_sunset_small" />
+        <static-wallpaper id="lineageos_ascension_teal_light" src="@drawable/ascension_teal_light" thumbnail="@drawable/ascension_teal_light_small" />
+        <static-wallpaper id="lineageos_expansion" src="@drawable/expansion" thumbnail="@drawable/expansion_small" />
+        <static-wallpaper id="lineageos_operation" src="@drawable/operation" thumbnail="@drawable/operation_small" />
+        <static-wallpaper id="lineageos_progression" src="@drawable/progression" thumbnail="@drawable/progression_small" />
+        <static-wallpaper id="lineageos_propulsion" src="@drawable/propulsion" thumbnail="@drawable/propulsion_small" />
+        <static-wallpaper id="lineageos_tessellation" src="@drawable/tessellation" thumbnail="@drawable/tessellation_small" />
     </category>
 </wallpapers>

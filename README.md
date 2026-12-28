@@ -93,7 +93,11 @@ need, and is the first file to drop if LineageOS's SystemUI changes do not work 
 
 `wallpapers/` is a resource-only app (`PcWallpapers`) that adds an **Unsplash** category with 24 wallpapers to
 Styles & wallpapers. The picker reads its partner customization receiver and `res/xml/wallpapers.xml`; each wallpaper
-shows the photo title and "Photo by <name> on Unsplash", and the photo's Unsplash page opens from the preview. The
+shows the photo title and "Photo by <name> on Unsplash", and the photo's Unsplash page opens from the preview.
+The picker uses only one partner customization package, so `PcWallpapers` overrides LineageOS's `Backgrounds` and
+shows its 11 wallpapers as a **LineageOS** category; the images come from the `Backgrounds` build output
+(`PcWallpapers_lineage_res` in `wallpapers/Android.bp`), not from copies here. Every `<category>` in
+`wallpapers.xml` needs an `id`: without one the picker drops all of these categories. The
 default wallpaper is the capybara photo by haki ost (Unsplash License), in `default-wallpaper/`, set through `ro.config.wallpaper`. The photos are by Luca Micheli, Martin Martz and Plufow Le Studio, free to use under the
 [Unsplash License](https://unsplash.com/license), selected by davewuk in issue #264. `wallpapers/CREDITS` lists every
 image with its photographer and link. Each JPEG also carries the photographer in its EXIF (Artist, Copyright,

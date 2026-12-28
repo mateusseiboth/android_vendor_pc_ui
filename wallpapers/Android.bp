@@ -1,16 +1,33 @@
 // Built-in wallpapers for the picker (Styles & wallpapers). Resource only: the picker finds the
 // package by its PARTNER_CUSTOMIZATION receiver and reads res/xml/wallpapers.xml.
+//
+// The picker (WallpaperPicker2's DefaultPartnerProvider) uses only the first system package that
+// answers PARTNER_CUSTOMIZATION, and LineageOS's Backgrounds answers it too, so PcWallpapers
+// replaces Backgrounds and shows its wallpapers as a second category. They are taken from the
+// Backgrounds build output (PcWallpapers_lineage_res), so they stay in LineageOS's repository.
 android_app {
     name: "PcWallpapers",
     manifest: "AndroidManifest.xml",
     resource_dirs: ["res"],
+    resource_zips: [":PcWallpapers_lineage_res"],
     sdk_version: "current",
     product_specific: true,
     certificate: "platform",
+    overrides: ["Backgrounds"],
     dex_preopt: {
         enabled: false,
     },
     optimize: {
         enabled: false,
     },
+}
+
+// LineageOS's wallpapers (packages/apps/Backgrounds, Apache-2.0) as a resource zip:
+// res/drawable-nodpi-v4/*.jpg of its compiled resources, moved to drawable-nodpi/.
+genrule {
+    name: "PcWallpapers_lineage_res",
+    srcs: [":Backgrounds{.export-package.apk}"],
+    out: ["pc_wallpapers_lineage_res.zip"],
+    tools: ["zip2zip"],
+    cmd: "$(location zip2zip) -i $(in) -o $(out) -s 'res/drawable-nodpi-v4/*.jpg:drawable-nodpi'",
 }
