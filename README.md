@@ -24,6 +24,7 @@ element to what implements it and what is still missing.
 | `overlay/PcDesktopSettingsProviderOverlay` | `com.android.providers.settings`: desktop defaults |
 | `flags/` | aconfig values Googlebook ships enabled, contributed to the `cp2a` release config |
 | `permissions/` | Default runtime permissions (SystemUI reads the calendar for the status bar calendar) |
+| `default-wallpaper/` | The default wallpaper (capybara, Unsplash), read through `ro.config.wallpaper` |
 | `wallpapers/` | `PcWallpapers`: 24 built-in wallpapers from Unsplash in the picker, with title and photographer (see `wallpapers/CREDITS`) |
 | `tests/` | Host tests (Python) |
 
@@ -93,7 +94,7 @@ need, and is the first file to drop if LineageOS's SystemUI changes do not work 
 `wallpapers/` is a resource-only app (`PcWallpapers`) that adds an **Unsplash** category with 24 wallpapers to
 Styles & wallpapers. The picker reads its partner customization receiver and `res/xml/wallpapers.xml`; each wallpaper
 shows the photo title and "Photo by <name> on Unsplash", and the photo's Unsplash page opens from the preview. The
-default wallpaper is unchanged. The photos are by Luca Micheli, Martin Martz and Plufow Le Studio, free to use under the
+default wallpaper is the capybara photo by haki ost (Unsplash License), in `default-wallpaper/`, set through `ro.config.wallpaper`. The photos are by Luca Micheli, Martin Martz and Plufow Le Studio, free to use under the
 [Unsplash License](https://unsplash.com/license), selected by davewuk in issue #264. `wallpapers/CREDITS` lists every
 image with its photographer and link. Each JPEG also carries the photographer in its EXIF (Artist, Copyright,
 ImageDescription) and XMP (dc:creator, dc:rights); the pixels are the originals, untouched.

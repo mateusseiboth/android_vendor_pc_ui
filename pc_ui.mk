@@ -16,6 +16,13 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     PcWallpapers
 
+# Default wallpaper (default-wallpaper/, credits in wallpapers/CREDITS). WallpaperManager reads
+# ro.config.wallpaper before the framework's default_wallpaper resource, so no density variants are needed.
+PRODUCT_COPY_FILES += \
+    $(PC_UI_DIR)/default-wallpaper/default_wallpaper.jpg:$(TARGET_COPY_OUT_PRODUCT)/media/wallpaper/default_wallpaper.jpg
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.config.wallpaper=/product/media/wallpaper/default_wallpaper.jpg
+
 # Runtime permissions granted by default (the status bar calendar reads the calendar).
 PRODUCT_COPY_FILES += \
     $(PC_UI_DIR)/permissions/default-permissions-pc-ui.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default-permissions-pc-ui.xml
