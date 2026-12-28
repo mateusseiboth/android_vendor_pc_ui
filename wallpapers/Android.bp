@@ -24,7 +24,7 @@ android_app {
 
 // LineageOS's wallpapers (packages/apps/Backgrounds, Apache-2.0) as a resource zip:
 // res/drawable-nodpi-v4/*.jpg of its compiled resources, moved to drawable-nodpi/.
-genrule {
+java_genrule {
     name: "PcWallpapers_lineage_res",
     srcs: [":Backgrounds{.export-package.apk}"],
     out: ["pc_wallpapers_lineage_res.zip"],
