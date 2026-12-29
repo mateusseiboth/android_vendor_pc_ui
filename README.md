@@ -89,6 +89,15 @@ a bubble under WM Shell's bubble root task, never as a freeform window.
 it switches SystemUI to the scene container, which the desktop status bar and the shade popups
 need, and is the first file to drop if LineageOS's SystemUI changes do not work with it.
 
+`flags/aconfig/cp2a/com.android.server.usb.flags` and `android.hardware.usb.flags` turn on the desktop USB code
+AOSP already has: `enable_usb4`/`enable_usb4_tbt` start `Usb4Manager`, whose policy engine
+(`frameworks/base/libs/usb4`, `libusb4_policies_jni`) authorizes Thunderbolt and USB4 devices while the PCI tunnels
+switch is on, someone is logged in and the screen is unlocked; `enable_pci_tunnel_control` shows that switch in
+Settings > Connected devices > USB (off until the person turns it on, admin users only);
+`enable_persistent_usb_device_permissions` adds "Always allow" to an app's USB permission dialog;
+`enable_usb_capabilities_reporting` takes the USB HAL's static port information. The USB-C ports come from the
+device's USB HAL (`usb/hal` in device/pc/pc_x86_64).
+
 ## Wallpapers
 
 `wallpapers/` is a resource-only app (`PcWallpapers`) that adds an **Unsplash** category with 24 wallpapers to
