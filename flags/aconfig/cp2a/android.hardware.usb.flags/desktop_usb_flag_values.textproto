@@ -1,0 +1,28 @@
+# The desktop USB flags Googlebook (lapis, Android 17) ships on and cp2a leaves off.
+
+# The PCI tunnels switch (Settings > Connected devices > USB, UsbDetailsPciTunnelingController) and
+# UsbManager.setPciTunnelingEnabled, for Thunderbolt and USB4 docks and external GPUs. Admin users only, off until
+# turned on.
+flag_value {
+  package: "android.hardware.usb.flags"
+  name: "enable_pci_tunnel_control"
+  state: ENABLED
+  permission: READ_ONLY
+}
+
+# "Always allow" in the dialog an app shows to use a USB device: the grant survives unplugging (kept per user by the
+# device's fingerprint), so the app does not ask again at every plug. Each dialog still offers "Only this time".
+flag_value {
+  package: "android.hardware.usb.flags"
+  name: "enable_persistent_usb_device_permissions"
+  state: ENABLED
+  permission: READ_ONLY
+}
+
+# Static port information from the USB HAL (connector, supported roles) for the framework.
+flag_value {
+  package: "android.hardware.usb.flags"
+  name: "enable_usb_capabilities_reporting"
+  state: ENABLED
+  permission: READ_ONLY
+}

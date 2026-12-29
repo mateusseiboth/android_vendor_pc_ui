@@ -1,0 +1,19 @@
+# Thunderbolt and USB4 (Googlebook lapis ships both on): UsbService starts Usb4Manager, whose AOSP policy engine
+# (frameworks/base/libs/usb4, libusb4_policies_jni, already in the image) authorizes Thunderbolt devices while the
+# PCI tunnels switch is on, a person is logged in and the screen is unlocked, holds new ones while locked, and orders
+# the USB-C alternate modes (USB4, Thunderbolt 3, DisplayPort). default_allow_pci_tunnels stays off: the switch
+# starts off, so nothing is authorized until the person turns it on (Settings > Connected devices > USB).
+
+flag_value {
+  package: "com.android.server.usb.flags"
+  name: "enable_usb4"
+  state: ENABLED
+  permission: READ_ONLY
+}
+
+flag_value {
+  package: "com.android.server.usb.flags"
+  name: "enable_usb4_tbt"
+  state: ENABLED
+  permission: READ_ONLY
+}
