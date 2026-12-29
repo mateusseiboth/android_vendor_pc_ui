@@ -1,0 +1,10 @@
+# Quick doze while the lid is closed (DeviceIdleController, FEATURE_PC, the lid-closed device state of
+# device/pc/pc_x86_64's rootdir/device_state_configuration.xml), as Googlebook ships it: a PC that stays
+# awake with the lid closed (lid set to do nothing) stops background work as soon as the screen is off.
+# Our config_pcDeepIdleOnUserSleep already covers the lid putting the PC to sleep. cp2a has no value for it.
+flag_value {
+  package: "com.android.server.deviceidle"
+  name: "quick_doze_on_lid_close"
+  state: ENABLED
+  permission: READ_ONLY
+}

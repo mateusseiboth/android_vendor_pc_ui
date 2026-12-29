@@ -60,6 +60,10 @@ keeps a docked laptop awake with its lid closed and moves existing installs to t
 `config_pcDeepIdleOnUserSleep` (declared by the `pc` branch of `frameworks/base`) puts the PC in
 deep doze as soon as the lid, the power button or a sleep key sleeps it, also on the charger, so
 background wake alarms no longer resume it from S3; a screen timeout keeps the normal doze.
+As on Googlebooks, `com.android.server.deviceidle.quick_doze_on_lid_close` (flag value in `flags/`) puts a PC that
+stays awake with its lid closed into quick doze, `device_idle_quick_doze_delay_to_ms` 0 starts quick doze as soon as
+the screen is off instead of a minute later, and `config_jobSchedulerInactivityIdleThresholdOnStablePower` 900000
+runs the jobs that wait for an idle PC after 15 minutes without use on the charger instead of 31.
 
 ## Flag values
 
