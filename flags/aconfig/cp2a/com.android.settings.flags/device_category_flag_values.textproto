@@ -1,0 +1,10 @@
+# Settings' "Device" category on the home page (keyboard, mouse, touchpad, display, sound), which
+# Googlebook (lapis, Android 17) ships enabled and cp2a leaves disabled. It only shows with
+# config_show_top_level_device_category, set by overlay/PcDesktopSettingsOverlay.
+
+flag_value {
+  package: "com.android.settings.flags"
+  name: "show_top_level_device_category"
+  state: ENABLED
+  permission: READ_ONLY
+}

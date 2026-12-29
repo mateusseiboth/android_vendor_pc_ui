@@ -142,6 +142,14 @@ We follow the same split: `flags/` and `overlay/` here, code on branch `pc`.
 | Implemented | Framework overlay: `config_dreamsEnabledByDefault` false, `config_dreamsActivatedOnDockByDefault` false, `config_dreamsActivatedOnSleepByDefault` true (first boot defaults). `flags/aconfig/cp2a/android.service.dreams/screensaver_flag_values.textproto`: the four flags. `packages/apps/PcScreensaver` (new, local until its repository exists): "Clock and photos", a non interactive `DreamService` (a key, a click or the mouse moving ends it, no new config needed) with photos from a folder chosen with the system picker, and its own overlay for `config_dreamsDefaultComponent`; inherit `packages/apps/PcScreensaver/pc_screensaver.mk` once it is in the manifest |
 | Not copied | "When to start" stays in Settings (existing installs keep dock only, laptops may want "Never"). `DreamOverlayService` stays disabled: its window over the dream would take the mouse movement the dream needs to end, and complications would draw a second clock. `config_dreamSwitcherEnabled` stays false, as on Googlebook. `config_displayColorFadeDisabled` not part of this work |
 
+### 13. Settings: Device category
+
+| | |
+|---|---|
+| Googlebook | `SettingsDesktopOverlay` `config_show_top_level_device_category` true and flag `com.android.settings.flags.show_top_level_device_category`: a "Device" entry on the Settings home page, next to Connected devices, with mouse, touchpad, keyboard, display, sound and Google's "Light animations" (keyboard lights). Display and sound leave the home page; keyboard, mouse and touchpad leave System. Storage and Battery stay on the home page |
+| Implemented | `flags/aconfig/cp2a/com.android.settings.flags/device_category_flag_values.textproto` and `overlay/PcDesktopSettingsOverlay` `config_show_top_level_device_category`. The pages are AOSP's (`DeviceDashboardFragment`, `top_level_settings_expressive_desktop.xml`, `system_dashboard_fragment_desktop.xml`); packages/apps/Settings `pc` puts our System switches and LineageOS's order of the home page into those desktop layouts. Mouse and touchpad show only while one is connected, as before |
+| Not copied | "Light animations": Google's app and keyboard lights. `config_show_top_level_bluetooth_category`, `config_enable_search_in_primary_pane`, `config_show_pin_pad_ui_in_settings` and the two pane sizes: other items |
+
 ## Googlebook flags this tree does not declare
 
 Googlebook enables 239 aconfig flags of `com.android.window.flags`, `com.android.wm.shell`,
