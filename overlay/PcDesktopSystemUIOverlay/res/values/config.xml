@@ -23,13 +23,14 @@
     <bool name="config_enableHUNExpansion">true</bool>
 
     <!-- Quick settings: infinite grid, power menu inline in the toolbar, brightness dialog at the
-         end side, audio details in the tile. The Sound tile (packages/apps/PcSound) sits by the microphone one. -->
+         end side, audio details in the tile. The Sound tile (packages/apps/PcSound) is not among the
+         defaults: the bar's sound icon opens the same panel. It stays in the tile list. -->
     <bool name="config_useInfiniteGridLayoutAsDefault">true</bool>
     <bool name="config_qsInlinePowerMenu">true</bool>
     <bool name="config_useBrightnessMirrorInOverlay">false</bool>
     <bool name="config_endSideBrightnessDialog">true</bool>
     <bool name="config_enableDesktopAudioTileDetailsView">true</bool>
-    <string name="quick_settings_tiles_default" translatable="false">internet,bt,cast,screenrecord,dnd,caffeine,custom(org.lineageos.pcsound/.SoundTileService),mictoggle,cameratoggle,dark,ime,rotation</string>
+    <string name="quick_settings_tiles_default" translatable="false">internet,bt,cast,screenrecord,dnd,caffeine,mictoggle,cameratoggle,dark,ime,rotation</string>
 
     <!-- A desktop: mouse and keyboard input, no blurred wallpaper, opaque power menu. -->
     <bool name="config_isDesktopForFalsingPurposes">true</bool>
