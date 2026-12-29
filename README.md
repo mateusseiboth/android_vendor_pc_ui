@@ -21,8 +21,9 @@ element to what implements it and what is still missing.
 | `overlay/PcDesktopSystemUIOverlay` | `com.android.systemui`: desktop status bar (notifications next to the clock), notifications popup at the top start and quick settings at the top end, window header button sizes (WM Shell resources live in SystemUI), screen capture (toolbar, recordings folder), clock plugin allowlist |
 | `overlay/PcDesktopLauncherOverlay` | `com.android.launcher3`: desktop form factor, blur, popups |
 | `overlay/*/res/values/config_desktop_behaviors.xml` | Switch on the desktop behaviors of the `flags2` branches (one config each, listed in `DESIGN.md`) |
+| `overlay/PcDesktopSettingsOverlay` | `com.android.settings`: the default display gets the monitor settings, no Swipe screen lock, the Device category on the home page |
 | `overlay/PcDesktopSettingsProviderOverlay` | `com.android.providers.settings`: desktop defaults |
-| `flags/` | aconfig values Googlebook ships enabled, contributed to the `cp2a` release config (desktop windowing, file picker, share sheet, keyboard menu, screensaver, Bluetooth suspend support) |
+| `flags/` | aconfig values Googlebook ships enabled, contributed to the `cp2a` release config (desktop windowing, file picker, share sheet, keyboard menu, screensaver, Bluetooth suspend support, Settings' Device category) |
 | `permissions/` | Default runtime permissions (SystemUI reads the calendar for the status bar calendar) |
 | `default-wallpaper/` | The default wallpaper (capybara, Unsplash), read through `ro.config.wallpaper` |
 | `wallpapers/` | `PcWallpapers`: 24 built-in wallpapers from Unsplash in the picker, with title and photographer (see `wallpapers/CREDITS`) |

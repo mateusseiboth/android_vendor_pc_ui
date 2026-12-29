@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Settings treats the default display as a monitor: resolution, refresh rate, display size. -->
+<!-- Settings on a PC: the default display is a monitor (resolution, refresh rate, display size),
+     no Swipe screen lock, and the Device category on the home page. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="org.lineageos.pc.overlay.desktop.settings">
 

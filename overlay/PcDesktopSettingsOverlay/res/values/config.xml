@@ -6,4 +6,8 @@
     <!-- There is no swipe lock screen (PcLoginFrameworkOverlay: config_disableLockscreenByDefault), so
          "Swipe" in Settings > Security > Screen lock only came back as "None" (#75). -->
     <bool name="config_hide_swipe_security_option">true</bool>
+    <!-- A "Device" entry on the home page groups the PC's keyboard, mouse, touchpad, display and sound,
+         as on Googlebook. Needs the flag com.android.settings.flags.show_top_level_device_category
+         (flags/aconfig/cp2a/com.android.settings.flags). -->
+    <bool name="config_show_top_level_device_category">true</bool>
 </resources>
