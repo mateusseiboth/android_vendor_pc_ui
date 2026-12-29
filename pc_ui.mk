@@ -30,6 +30,9 @@ PRODUCT_COPY_FILES += \
 # Lock screen clock styles for the style picker (packages/apps/PcClocks).
 $(call inherit-product-if-exists, packages/apps/PcClocks/pc_clocks.mk)
 
+# The screensaver, a clock and the person's photos, and its overlay that makes it the default (packages/apps/PcScreensaver).
+$(call inherit-product-if-exists, packages/apps/PcScreensaver/pc_screensaver.mk)
+
 # aconfig values that Googlebook ships enabled, added to the cp2a release config (flags/).
 PRODUCT_RELEASE_CONFIG_MAPS += $(PC_UI_DIR)/flags/release_config_map.textproto
 
