@@ -1,0 +1,7 @@
+aconfig_values {
+    name: "aconfig-values-pc-ui-cp2a-com.android.documentsui.flags-all",
+    package: "com.android.documentsui.flags",
+    srcs: [
+        "*_flag_values.textproto",
+    ],
+}

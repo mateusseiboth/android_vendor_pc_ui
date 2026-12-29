@@ -58,6 +58,36 @@
     <item name="config_fixedOrientationLetterboxAspectRatio" format="float" type="dimen">1.333</item>
     <item name="config_letterboxVerticalPositionMultiplier" format="float" type="dimen">0.5</item>
     <integer name="config_letterboxActivityCornersRadius">-1</integer>
+    <!-- Camera and orientation compatibility of phone apps: Googlebook's LargeScreenConfigOverlay and
+         FrameworkDesktopOverlay values. A portrait-only app that opens the camera gets an upright
+         picture: letterboxed, rotate-and-crop on the camera buffer and, on a landscape webcam, the
+         sensor reported as portrait (config_isCameraCompatSimReqOrientationLandscapeTreatmentEnabled;
+         config_isCameraCompatSimulateRequestedOrientationTreatmentEnabled is already on in AOSP).
+         Fake focus lets games that wait for focus draw in a window, and an app stuck changing its
+         requested orientation is ignored; both only for apps that opt in (manifest property or
+         compat override). A fullscreen immersive app does not rotate the display (convertibles with
+         an accelerometer and auto-rotate on). -->
+    <bool name="config_isWindowManagerCameraCompatTreatmentEnabled">true</bool>
+    <bool name="config_isCameraCompatSimReqOrientationLandscapeTreatmentEnabled">true</bool>
+    <bool name="config_isCompatFakeFocusEnabled">true</bool>
+    <bool name="config_letterboxIsPolicyForIgnoringRequestedOrientationEnabled">true</bool>
+    <bool name="config_letterboxIsDisplayRotationImmersiveAppCompatPolicyEnabled">true</bool>
+
+    <!-- The app chooser (ResolverActivity, also the file picker's "Open with") lists every app
+         instead of highlighting the last one used, as Googlebook's ResolverActivityDesktopOverlay
+         does. Its button dimens (resolveractivity_button_*) do not exist in this framework. -->
+    <bool name="config_resolverActivityFilterLastUsed">false</bool>
+
+    <!-- Screensaver, Googlebook's FrameworkDesktopOverlay values: off until the person turns it on
+         in Settings > Display > Screen saver; then it starts when the screen would turn off (the
+         person's screen timeout) while the PC is on AC power ("While charging"; a PC without a
+         battery always counts as on AC), not only when docked. These are first boot defaults:
+         existing installs keep their values. Unlike Googlebook, "When to start" stays in Settings
+         (config_dreamsShowWhenToDreamSetting), so existing installs and laptops can still choose.
+         The default screensaver comes from packages/apps/PcScreensaver's own overlay. -->
+    <bool name="config_dreamsEnabledByDefault">false</bool>
+    <bool name="config_dreamsActivatedOnDockByDefault">false</bool>
+    <bool name="config_dreamsActivatedOnSleepByDefault">true</bool>
 
     <!-- One volume stream, as on a computer. -->
     <bool name="config_single_volume">true</bool>

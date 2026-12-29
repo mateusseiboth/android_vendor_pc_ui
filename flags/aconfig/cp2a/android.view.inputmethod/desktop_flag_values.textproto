@@ -1,0 +1,34 @@
+# Input method menu of the desktop status bar, as on Googlebook (lapis, Android 17); cp2a leaves
+# these disabled. frameworks/base `pc` already opens the large screen menu under its status bar
+# chip without ime_switcher_menu_large_screen; it is set for parity.
+
+flag_value {
+  package: "android.view.inputmethod"
+  name: "ime_switcher_menu_large_screen"
+  state: ENABLED
+  permission: READ_ONLY
+}
+
+# New styling of the menu (Material 3 list, sizes), and its desktop variant.
+flag_value {
+  package: "android.view.inputmethod"
+  name: "ime_switcher_menu_systemui_style_update"
+  state: ENABLED
+  permission: READ_ONLY
+}
+
+flag_value {
+  package: "android.view.inputmethod"
+  name: "ime_switcher_menu_systemui_style_update_desktop"
+  state: ENABLED
+  permission: READ_ONLY
+}
+
+# Settings > System > Keyboard gets a switch to hide the keyboard button of the on-screen keyboard's
+# navigation bar. Its default (shown) keeps today's behavior.
+flag_value {
+  package: "android.view.inputmethod"
+  name: "ime_switcher_button_in_navbar_setting"
+  state: ENABLED
+  permission: READ_ONLY
+}

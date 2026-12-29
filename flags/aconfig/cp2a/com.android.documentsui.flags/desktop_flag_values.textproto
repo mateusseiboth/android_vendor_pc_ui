@@ -1,0 +1,74 @@
+# The file picker (DocumentsUI) as on Googlebook (lapis, Android 17), which ships these enabled and
+# cp2a leaves disabled. Most of them only act with Material 3, which LineageOS's DocumentsUIOverlay
+# turns on (force_material3).
+#
+# Left off on purpose:
+# - desktop_ux_phase_2_ro: it turns the picker into a dialog inside the calling app's window and
+#   removes PickProxyActivity, so it would undo device/pc/pc_x86_64's
+#   patches/packages/apps/DocumentsUI/0001 (the picker opens as a window of its own).
+# - use_file_summary: needs a summary provider app this tree does not have; nothing would show.
+# - home_screen_files_ro: Launcher3 `pc` already puts the Desktop folder on the home screen.
+
+# Double click and Enter open a file in its app instead of a preview, and the menus get "Open".
+flag_value {
+  package: "com.android.documentsui.flags"
+  name: "desktop_file_handling_ro"
+  state: ENABLED
+  permission: READ_ONLY
+}
+
+# "Open with" goes through the system's app chooser (ResolverActivity); with desktop_file_handling_ro.
+flag_value {
+  package: "com.android.documentsui.flags"
+  name: "use_new_open_with"
+  state: ENABLED
+  permission: READ_ONLY
+}
+
+# A single mouse click selects a file instead of opening it.
+flag_value {
+  package: "com.android.documentsui.flags"
+  name: "single_click_to_select"
+  state: ENABLED
+  permission: READ_ONLY
+}
+
+# Space shows a quick preview (Peek). PcViewer is the trusted quick viewer (its DocumentsUI overlay).
+flag_value {
+  package: "com.android.documentsui.flags"
+  name: "use_peek_preview_ro"
+  state: ENABLED
+  permission: READ_ONLY
+}
+
+# "Get info" is a dialog over the window instead of a separate screen.
+flag_value {
+  package: "com.android.documentsui.flags"
+  name: "get_info_dialog"
+  state: ENABLED
+  permission: READ_ONLY
+}
+
+# Files dragged from other apps (Files, the desktop) can be dropped into the picker's folders.
+flag_value {
+  package: "com.android.documentsui.flags"
+  name: "drags_from_other_apps"
+  state: ENABLED
+  permission: READ_ONLY
+}
+
+# Recents also lists files of cloud and network roots (Files' shares, Nextcloud).
+flag_value {
+  package: "com.android.documentsui.flags"
+  name: "include_remote_roots_in_recents"
+  state: ENABLED
+  permission: READ_ONLY
+}
+
+# Recents reads every file of the shared storage (MediaProvider's files root), not only media.
+flag_value {
+  package: "com.android.documentsui.flags"
+  name: "use_allfiles_root_for_recents"
+  state: ENABLED
+  permission: READ_ONLY
+}

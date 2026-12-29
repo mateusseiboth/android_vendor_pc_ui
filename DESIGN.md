@@ -119,6 +119,29 @@ We follow the same split: `flags/` and `overlay/` here, code on branch `pc`.
 | Implemented | `pc_login.mk` (inherit first): `hsu_as_login.mk`, `PcLogin` and `overlay/PcLoginFrameworkOverlay` (the Googlebook values above that exist in this tree; allowlist with our login activity, Settings' FallbackHome, Launcher3's second display home and the permission prompt), `sysconfig/preinstalled-packages-pc-login.xml` (LineageOS's setup wizard only in full users and profiles, so its home does not take user 0's place). `flags/aconfig/cp2a/android.multiuser` (the six flags above, plus `dont_show_other_users_apps_to_admin`); the SystemUI flags were already in `googlebook_flag_values`. `packages/apps/PcLogin` (new): the login screen, written anew (pods, bottom bar, guest cleanup, add user rules from `DISALLOW_ADD_USER`/`DISALLOW_ADD_GUEST`, blur), installed for the system user only |
 | Not copied | `config_multiuserMaxRunningUsers` 3 (Googlebook's desktop overlay; AOSP's HSUM value 4 kept), `config_multiuserMaximumUsers` 50 (LineageOS's 4 kept), `config_user_types` (Googlebook turns off private space and clone profiles), `config_supportManagedProfileOnNonMainUser`, `config_lockPinEnhancedPrivacyDefault`, `config_enableUserInfoSetupInSuw` (LineageOS's setup wizard has no user info page). `config_showWallpaperDuringUserSwitch` and `config_useSystemUserVisualAppearanceUntilUnlocked` are not in this tree; `config_useSystemWallpaperDuringUserSwitch` is declared but nothing reads it. `android.os.login_add_user_enforcement` is declared but nothing reads it (PcLogin checks admin policies itself) |
 
+### 10. File picker, share sheet and keyboard menu
+
+| | |
+|---|---|
+| Googlebook | DocumentsUI flags `desktop_file_handling_ro`, `desktop_ux_phase_2_ro`, `single_click_to_select`, `use_peek_preview_ro`, `get_info_dialog`, `use_new_open_with`, `use_file_summary`, `drags_from_other_apps`, `include_remote_roots_in_recents`, `use_allfiles_root_for_recents`; IntentResolver `desktop_ui`; `android.view.inputmethod` `ime_switcher_menu_large_screen`, `ime_switcher_menu_systemui_style_update(_desktop)`, `ime_switcher_button_in_navbar_setting`; `ResolverActivityDesktopOverlay` (`config_resolverActivityFilterLastUsed` false and button dimens) |
+| Implemented | `flags/aconfig/cp2a/com.android.documentsui.flags/desktop_flag_values.textproto` (all but the three below), `.../com.android.intentresolver/desktop_flag_values.textproto`, `.../android.view.inputmethod/desktop_flag_values.textproto`; framework overlay `config_resolverActivityFilterLastUsed` false. The button dimens do not exist in this framework |
+| Not copied | `desktop_ux_phase_2_ro`: it makes the picker a dialog inside the calling app's window and removes the activities of device/pc/pc_x86_64's `patches/packages/apps/DocumentsUI/0001` (the picker as a window of its own); owner's decision. `use_file_summary`: needs a summary provider app (Google's). `home_screen_files_ro`: Launcher3 `pc` has its own desktop files |
+
+### 11. App compatibility: camera and orientation
+
+| | |
+|---|---|
+| Googlebook | `LargeScreenConfigOverlay`: `config_isWindowManagerCameraCompatTreatmentEnabled`, `config_isCompatFakeFocusEnabled`, `config_letterboxIsPolicyForIgnoringRequestedOrientationEnabled`, `config_letterboxIsDisplayRotationImmersiveAppCompatPolicyEnabled`, the user aspect ratio settings; `FrameworkDesktopOverlay`: `config_isCameraCompatSimReqOrientationLandscapeTreatmentEnabled` |
+| Implemented | All of them in the framework overlay (the letterbox and aspect ratio values were already there). Fake focus and ignoring orientation requests act only for apps that opt in |
+
+### 12. Screensaver
+
+| | |
+|---|---|
+| Googlebook | `FrameworkDesktopOverlay`: dreams off by default, activated on sleep (not on dock), "When to start" hidden, `config_dismissInteractiveDreamOnMouseMove`/`OnKey` (Google's own configs, for interactive dreams), complications time and weather, color fade off; flags `dreams_switcher`, `dreams_switcher_long_press_enabled`, `dreams_switcher_edge_swipe_enabled`, `drive_dream_state_from_occlusion`; sysconfig enables SystemUI's `DreamOverlayService`; default dream `com.google.assistant.hubui/.dream.CuratedPhotoDreamService` |
+| Implemented | Framework overlay: `config_dreamsEnabledByDefault` false, `config_dreamsActivatedOnDockByDefault` false, `config_dreamsActivatedOnSleepByDefault` true (first boot defaults). `flags/aconfig/cp2a/android.service.dreams/screensaver_flag_values.textproto`: the four flags. `packages/apps/PcScreensaver` (new, local until its repository exists): "Clock and photos", a non interactive `DreamService` (a key, a click or the mouse moving ends it, no new config needed) with photos from a folder chosen with the system picker, and its own overlay for `config_dreamsDefaultComponent`; inherit `packages/apps/PcScreensaver/pc_screensaver.mk` once it is in the manifest |
+| Not copied | "When to start" stays in Settings (existing installs keep dock only, laptops may want "Never"). `DreamOverlayService` stays disabled: its window over the dream would take the mouse movement the dream needs to end, and complications would draw a second clock. `config_dreamSwitcherEnabled` stays false, as on Googlebook. `config_displayColorFadeDisabled` not part of this work |
+
 ## Googlebook flags this tree does not declare
 
 Googlebook enables 239 aconfig flags of `com.android.window.flags`, `com.android.wm.shell`,

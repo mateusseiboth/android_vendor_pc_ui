@@ -1,0 +1,10 @@
+# Bluetooth in suspend as on Googlebook (lapis, Android 17): AdapterSuspend prepares the controller
+# when the screen turns off (bluetooth.power.suspend.* properties). cp2a leaves it disabled; with
+# none of those properties set it does nothing. device/pc/pc_x86_64 sets them only when
+# persist.sys.pc.bt.suspend is 1 (bluetooth/pc-bt-suspend.rc), so it is off by default.
+flag_value {
+  package: "com.android.bluetooth.flags"
+  name: "adapter_suspend_mgmt"
+  state: ENABLED
+  permission: READ_ONLY
+}

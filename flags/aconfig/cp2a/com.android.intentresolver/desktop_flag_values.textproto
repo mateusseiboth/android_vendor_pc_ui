@@ -1,0 +1,8 @@
+# The share sheet (Chooser) as a desktop dialog when the app is in a desktop window, as on Googlebook
+# (lapis, Android 17). cp2a leaves it disabled.
+flag_value {
+  package: "com.android.intentresolver"
+  name: "desktop_ui"
+  state: ENABLED
+  permission: READ_ONLY
+}

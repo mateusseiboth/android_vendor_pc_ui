@@ -1,0 +1,34 @@
+# Screensaver (dreams) as on Googlebook (lapis, Android 17); cp2a leaves these disabled. The
+# framework overlay sets when it starts (PcDesktopFrameworkOverlay, config_dreamsActivatedOnSleepByDefault).
+
+# Dream playlists: Settings and DreamManagerService keep a list of chosen screensavers.
+flag_value {
+  package: "android.service.dreams"
+  name: "dreams_switcher"
+  state: ENABLED
+  permission: READ_ONLY
+}
+
+# Long press and edge swipe to switch screensavers. Both only act with config_dreamSwitcherEnabled,
+# which Googlebook and this tree leave false, and with SystemUI's DreamOverlayService (disabled here).
+flag_value {
+  package: "android.service.dreams"
+  name: "dreams_switcher_long_press_enabled"
+  state: ENABLED
+  permission: READ_ONLY
+}
+
+flag_value {
+  package: "android.service.dreams"
+  name: "dreams_switcher_edge_swipe_enabled"
+  state: ENABLED
+  permission: READ_ONLY
+}
+
+# Bug fix: SystemUI tells a running dream from the dream activity's occlusion, without races.
+flag_value {
+  package: "android.service.dreams"
+  name: "drive_dream_state_from_occlusion"
+  state: ENABLED
+  permission: READ_ONLY
+}
