@@ -26,6 +26,7 @@ element to what implements it and what is still missing.
 | `permissions/` | Default runtime permissions (SystemUI reads the calendar for the status bar calendar) |
 | `default-wallpaper/` | The default wallpaper (capybara, Unsplash), read through `ro.config.wallpaper` |
 | `wallpapers/` | `PcWallpapers`: 24 built-in wallpapers from Unsplash in the picker, with title and photographer (see `wallpapers/CREDITS`) |
+| `compose/` | `PcUiCompose`: Compose library our apps share (mouse drag scrolling and the scrollbar, see below) |
 | `tests/` | Host tests (Python) |
 
 ## Use
@@ -115,6 +116,23 @@ default wallpaper is the capybara photo by haki ost (Unsplash License), in `defa
 [Unsplash License](https://unsplash.com/license), selected by davewuk in issue #264. `wallpapers/CREDITS` lists every
 image with its photographer and link. Each JPEG also carries the photographer in its EXIF (Artist, Copyright,
 ImageDescription) and XMP (dc:creator, dc:rights); the pixels are the originals, untouched.
+
+## Scrolling in our apps (compose/)
+
+Compose lists and pages ignore a drag with the mouse (foundation's `Scrollable.kt` turns dragging off
+for `PointerType.Mouse`), while framework lists scroll with it. `PcUiCompose` puts that back for the apps
+under `packages/apps/Pc*` and `CapivaConnect`, and adds a scrollbar:
+
+| API | What |
+|---|---|
+| `Modifier.desktopVerticalScroll(state)` / `desktopHorizontalScroll(state)` | In place of `verticalScroll` / `horizontalScroll`: the Compose scroll, a mouse drag and a scrollbar |
+| `Modifier.desktopScroll(lazyListState)` / `desktopScroll(lazyGridState)` | In a lazy list's or grid's modifier, with the state the list uses |
+| `Modifier.mouseDragScroll(state, orientation)` | Only the drag: a primary button drag (mouse, or touchpad click and drag) past the touch slop moves the content like a finger and flings on release. Drags a child takes first stay with it (text selection, sliders, dragging items, selection rectangles) |
+| `Modifier.scrollbar(adapter, orientation)` | Only the bar, with `rememberScrollbarAdapter(ScrollState / LazyListState / LazyGridState)`: thin, onSurface color (light and dark), shows while scrolling or while the pointer moves over the container, hides after a second; wider under the pointer, the thumb drags and a click in the track moves a page |
+
+Apps add `PcUiCompose` to `static_libs`. Places where a drag already means something else keep it: the
+file list and grid of Files (selection rectangle, drag and drop) and the text editor and text viewer
+(text selection) only get the scrollbar.
 
 ## Tests
 
