@@ -3,11 +3,18 @@
 # turns on (force_material3).
 #
 # Left off on purpose:
-# - desktop_ux_phase_2_ro: it turns the picker into a dialog inside the calling app's window and
-#   removes PickProxyActivity, so it would undo device/pc/pc_x86_64's
-#   patches/packages/apps/DocumentsUI/0001 (the picker opens as a window of its own).
 # - use_file_summary: needs a summary provider app this tree does not have; nothing would show.
 # - home_screen_files_ro: Launcher3 `pc` already puts the Desktop folder on the home screen.
+
+# The picker is a dialog inside the calling app's window, as on Googlebook (the owner chose the dialog
+# on 2026-12-29). It removes PickProxyActivity, so the picker no longer opens as a window of its own
+# (device/pc/pc_x86_64 dropped its patches/packages/apps/DocumentsUI/0001).
+flag_value {
+  package: "com.android.documentsui.flags"
+  name: "desktop_ux_phase_2_ro"
+  state: ENABLED
+  permission: READ_ONLY
+}
 
 # Double click and Enter open a file in its app instead of a preview, and the menus get "Open".
 flag_value {
