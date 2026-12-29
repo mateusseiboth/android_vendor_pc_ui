@@ -1,0 +1,25 @@
+// PcUiCompose: Compose pieces the apps of LineageOS for PCs share (packages/apps/Pc* and CapivaConnect).
+//
+// scroll/: a primary button mouse drag scrolls lists and pages like a finger does in framework lists
+// (Compose's scrollable leaves mouse drags alone), and a thin scrollbar that hides when idle, can be
+// dragged and pages on a click in its track. Apps add "PcUiCompose" to their static_libs.
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+android_library {
+    name: "PcUiCompose",
+    srcs: ["src/**/*.kt"],
+    manifest: "AndroidManifest.xml",
+    static_libs: [
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.foundation_foundation-layout",
+        "androidx.compose.animation_animation-core",
+        "androidx.compose.material3_material3",
+        "kotlinx_coroutines_android",
+    ],
+    sdk_version: "current",
+    min_sdk_version: "31",
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Code only: no components, no resources. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.lineageos.pcui">
+    <uses-sdk android:minSdkVersion="31" />
+</manifest>
