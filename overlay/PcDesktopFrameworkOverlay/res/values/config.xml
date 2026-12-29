@@ -38,6 +38,11 @@
          windows wake it then. A screen timeout keeps the normal doze (issue #323 of
          android_device_pc_x86_64). -->
     <bool name="config_pcDeepIdleOnUserSleep">true</bool>
+    <!-- Googlebook's values: quick doze starts as soon as the screen is off (lid closed, battery saver)
+         instead of a minute later, and the maintenance jobs that wait for an idle PC (app optimization,
+         backups) run after 15 minutes without use on the charger instead of 31. -->
+    <integer name="device_idle_quick_doze_delay_to_ms">0</integer>
+    <integer name="config_jobSchedulerInactivityIdleThresholdOnStablePower">900000</integer>
     <string-array name="config_globalActionsList" translatable="false">
         <item>lock</item>
         <item>power</item>
